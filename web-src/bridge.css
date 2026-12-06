@@ -1,0 +1,118 @@
+/* PDF 工具：自訂介面樣式 */
+:root {
+  --pt-accent: #0b63ce;
+  --pt-bg: #fff;
+  --pt-fg: #1d1d1f;
+  --pt-muted: #6b6b70;
+  --pt-border: #d9d9de;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --pt-bg: #2a2a2e; --pt-fg: #f2f2f4; --pt-muted: #a5a5ab; --pt-border: #44444a; }
+}
+body, button, input, select, textarea {
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+/* 工具列文字按鈕 */
+.ptGroup { gap: 2px; margin-inline: 4px; }
+.toolbarButton.ptLabeled {
+  width: auto !important;
+  padding: 0 10px !important;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--main-color, var(--pt-fg));
+}
+.toolbarButton.ptLabeled::before { display: none !important; }
+.toolbarButton.ptLabeled.toggled { background: var(--pt-accent) !important; color: #fff; border-radius: 4px; }
+
+.ptMenuWrap { position: relative; }
+#ptMenu {
+  display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 100000;
+  min-width: 270px; padding: 6px; background: var(--pt-bg); color: var(--pt-fg);
+  border: 1px solid var(--pt-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+#ptMenu.show { display: block; }
+#ptMenu hr { border: 0; border-top: 1px solid var(--pt-border); margin: 4px 0; }
+.ptMenuItem {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; border: 0; background: none;
+  color: inherit; font-size: 14px; border-radius: 6px; cursor: pointer;
+}
+.ptMenuItem:hover { background: rgba(11,99,206,.12); }
+
+/* 對話框 */
+#ptModal {
+  display: none; position: fixed; inset: 0; z-index: 200000; background: rgba(0,0,0,.35);
+  align-items: center; justify-content: center;
+}
+#ptModal.show { display: flex; }
+.ptModalBox {
+  width: min(560px, 94vw); max-height: 90vh; display: flex; flex-direction: column;
+  background: var(--pt-bg); color: var(--pt-fg); border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,.3);
+}
+.ptModalBox.wide { width: min(1100px, 96vw); height: 88vh; }
+.ptModalHead { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--pt-border); }
+.ptClose { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--pt-muted); }
+.ptModalBody { padding: 16px 18px; overflow: auto; flex: 1; font-size: 14px; }
+.ptModalFoot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--pt-border); }
+.ptBtn {
+  padding: 7px 14px; border: 1px solid var(--pt-border); border-radius: 6px; background: var(--pt-bg);
+  color: var(--pt-fg); font-size: 14px; cursor: pointer;
+}
+.ptBtn:hover { border-color: var(--pt-accent); }
+.ptBtn:disabled { opacity: .5; }
+.ptBtn.primary { background: var(--pt-accent); border-color: var(--pt-accent); color: #fff; }
+.ptBtn.danger { color: #c62828; margin-right: auto; }
+.ptBtn.big { font-size: 16px; padding: 10px 26px; }
+.ptMini { border: 1px solid var(--pt-border); background: var(--pt-bg); color: var(--pt-fg); border-radius: 4px; padding: 1px 6px; cursor: pointer; font-size: 13px; }
+.ptRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; }
+.ptRow.center { justify-content: center; }
+.ptHint { color: var(--pt-muted); font-size: 13px; margin: 4px 0 10px; }
+.ptWarn { background: #fff4e5; color: #8a4b00; padding: 8px 10px; border-radius: 6px; }
+.ptGrow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptModalBody input[type=text], .ptModalBody input[type=number], .ptModalBody select, .ptTextarea {
+  padding: 6px 8px; border: 1px solid var(--pt-border); border-radius: 6px; background: var(--pt-bg); color: var(--pt-fg); font-size: 14px;
+}
+.ptTextarea { width: 100%; box-sizing: border-box; resize: vertical; font-size: 15px; }
+.ptList { padding-left: 22px; }
+.ptList li { margin: 6px 0; }
+.ptList li > * { vertical-align: middle; }
+.ptList li { display: list-item; }
+.ptList li .ptGrow { display: inline-block; max-width: 380px; margin-right: 8px; }
+.ptHelp p { margin: 8px 0; line-height: 1.6; }
+
+/* 頁面整理縮圖 */
+.ptGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.ptCard { border: 2px solid var(--pt-border); border-radius: 8px; padding: 8px; background: rgba(127,127,127,.06); cursor: grab; }
+.ptCard.sel { border-color: var(--pt-accent); background: rgba(11,99,206,.08); }
+.ptThumb { height: 170px; display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+.ptThumb canvas { max-width: 130px; max-height: 170px; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
+.ptCardBar { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; }
+
+/* 改字 */
+body.ptTextMode #viewerContainer .page, body.ptTextMode #viewerContainer .page * { cursor: crosshair !important; }
+body.ptTextMode .textLayer, body.ptTextMode .annotationLayer { pointer-events: none !important; }
+.ptDragBox { position: absolute; border: 2px dashed var(--pt-accent); background: rgba(11,99,206,.08); z-index: 30; pointer-events: none; }
+.ptEdit {
+  position: absolute; z-index: 25; box-sizing: border-box; overflow: hidden; white-space: pre-wrap; word-break: break-all;
+  outline: 1px dashed rgba(11,99,206,.6); cursor: pointer !important;
+}
+.ptEdit.cover { background: #fff; }
+.ptEdit:hover { outline: 2px solid var(--pt-accent); }
+
+/* 歡迎畫面 */
+#ptWelcome { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.ptWelcomeBox { text-align: center; color: var(--pt-fg); background: var(--pt-bg); padding: 36px 48px; border-radius: 16px; box-shadow: 0 6px 30px rgba(0,0,0,.12); }
+.ptWelcomeBox h1 { margin: 0 0 8px; font-size: 26px; }
+.ptWelcomeBox p { color: var(--pt-muted); }
+
+/* 忙碌、提示 */
+#ptBusy { display: none; position: fixed; inset: 0; z-index: 300000; background: rgba(0,0,0,.3); align-items: center; justify-content: center; }
+#ptBusy.show { display: flex; }
+.ptBusyBox { background: var(--pt-bg); color: var(--pt-fg); padding: 22px 28px; border-radius: 12px; display: flex; align-items: center; gap: 14px; font-size: 15px; max-width: 80vw; }
+.ptSpinner { width: 22px; height: 22px; border: 3px solid var(--pt-border); border-top-color: var(--pt-accent); border-radius: 50%; animation: ptSpin 0.8s linear infinite; flex: none; }
+@keyframes ptSpin { to { transform: rotate(360deg); } }
+#ptToast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+  background: #222; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; z-index: 300001; transition: all .2s;
+}
+#ptToast.show { opacity: 1; transform: translateX(-50%); }
